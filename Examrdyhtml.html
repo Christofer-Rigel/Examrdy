@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Real Study Dashboard</title>
+        <style>
+            body {
+                background-color: #e0e0e0;
+                font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+                color: #222;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                padding: 20px;
+            }
+
+            h1 {
+                margin-bottom: 20px;
+                color: #0f4c81;
+                text-shadow: 0 0 5px #fff;
+            }
+
+            .container {
+                background-color: #f5f5f5;
+                border-radius: 15px;
+                box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+                max-width: 1000px;
+                width: 100%;
+
+            }
+
+            .section {
+                margin-bottom: 20px;
+            }
+
+            label {
+                display: block;
+                margin: 3px 0;
+                cursor: pointer;
+            }
+
+            select,
+            button {
+                padding: 8px;
+                margin-top: 10px;
+                border-radius: 8px;
+                border: 1px solid #aaa;
+                font-size: 1rem;
+            }
+
+            button {
+                background-color: #0f4c81;
+                color: #fff;
+                cursor: pointer;
+                transition: 0.2s;
+            }
+
+            button:hover {
+                background-color: #07355f;
+            }
+
+            .websiteList {
+                margin-top: 20px;
+                max-height: 500px;
+                overflow-y: scroll;
+                background-color: #dcdcdc;
+                padding: 10px;
+                border-radius: 10px;
+            }
+
+            .website-item {
+                padding: 5px;
+                border-bottom: 1px solid #bbb;
+            }
+
+            .website-item a {
+                text-decoration: none;
+                color: #0f4c81;
+            }
+
+            .website-item a:hover {
+                text-decoration: underline;
+            }
+
+        </style>
+    </head>
+
+    <body>
+        <h1>Real Study Dashboard 🚀</h1>
+        <div class="container">
+            <div class="section">
+                <h3>Select Curriculum</h3>
+                <div id="curriculumContainer"></div>
+            </div>
+            <div class="section">
+                <h3>Select Grade/Level</h3>
+                <div id="gradeContainer"></div>
+            </div>
+            <div class="section">
+                <h3>Select Subjects</h3>
+                <div id="subjectContainer"></div>
+            </div>
+            <button id="generateBtn">Show resources</button>
+            <div id="websiteList"></div>
+        </div>
+        <script>
+            // Data Setup
+            const curriculums = ["IGCSE", "CBSE", "ICSE", "American", "British", "IB", "French", "German", "Australian", "Canadian", "Singapore", "Japanese", "Korean", "Saudi", "UAE", "Russian", "Chinese", "Indian State Board", "Pakistani", "Bangladeshi"];
+            const grades = ["Kindergarten", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "Undergraduate", "Postgraduate"];
+            const subjects = ["Math", "Physics", "Chemistry", "Biology", "English", "History", "Geography", "Economics", "Computer Science", "Psychology", "Sociology", "Political Science", "Philosophy", "Arts", "Music", "Physical Education", "Business Studies", "Accounting", "Statistics", "Environmental Science", "Astronomy", "Law", "Engineering", "Medicine", "Architecture", "Design", "Linguistics", "Drama", "Media Studies", "Media Arts"];
+
+            function generateCheckboxes (containerId, arr, className) {
+                const container = document.getElementById(containerId);
+                arr.forEach(item => {
+                    const label = document.createElement('label');
+                    label.innerHTML = `<input type='checkbox' class='${className}' value='${item}'> ${item}`;
+                    container.appendChild(label);
+                });
+            }
+            generateCheckboxes('curriculumContainer', curriculums, 'curriculum');
+            generateCheckboxes('gradeContainer', grades, 'grade');
+            generateCheckboxes('subjectContainer', subjects, 'subject');
+
+            const educationalResources = [
+                { name: "Khan Academy", url: "https://www.khanacademy.org", subjects: ["Math", "Physics", "Economics"], grades: ["Kindergarten", "5", "10"], curriculums: ["American", "CBSE", "ICSE"] },
+                { name: "Coursera", url: "https://www.coursera.org", subjects: ["Computer Science", "Business Studies", "Psychology"], grades: ["Undergraduate", "Postgraduate"], curriculums: ["American", "British", "IB"] },
+                { name: "edX", url: "https://www.edx.org", subjects: ["Engineering", "Medicine", "Law"], grades: ["Undergraduate", "Postgraduate"], curriculums: ["American", "British", "IB"] },
+                { name: "Udemy", url: "https://www.udemy.com", subjects: ["Computer Science", "Design", "Business Studies"], grades: ["Undergraduate", "Postgraduate"], curriculums: ["American", "British"] },
+                { name: "BBC Bitesize", url: "https://www.bbc.co.uk/bitesize", subjects: ["English", "History", "Geography"], grades: ["5", "9", "11"], curriculums: ["British", "IGCSE"] },
+                { name: "Quizlet", url: "https://www.quizlet.com", subjects: ["Biology", "History", "English"], grades: ["7", "10", "12"], curriculums: ["American", "CBSE", "IGCSE"] },
+                { name: "FutureLearn", url: "https://www.futurelearn.com", subjects: ["Psychology", "History", "Medicine"], grades: ["Undergraduate", "Postgraduate"], curriculums: ["British", "IB"] },
+                { name: "Alison", url: "https://www.alison.com", subjects: ["Business Studies", "Computer Science", "English"], grades: ["Undergraduate"], curriculums: ["American", "British"] },
+                { name: "OpenLearn", url: "https://www.open.edu/openlearn", subjects: ["Psychology", "Arts", "History"], grades: ["Undergraduate", "Postgraduate"], curriculums: ["British"] },
+                { name: "National Geographic Kids", url: "https://kids.nationalgeographic.com", subjects: ["Geography", "Biology", "Environmental Science"], grades: ["Kindergarten", "3", "6"], curriculums: ["American", "British"] },
+                { name: "MIT OpenCourseWare", url: "https://ocw.mit.edu", subjects: ["Engineering", "Physics", "Computer Science"], grades: ["Undergraduate", "Postgraduate"], curriculums: ["American"] },
+                { name: "Stanford Online", url: "https://online.stanford.edu", subjects: ["Computer Science", "Medicine", "Business Studies"], grades: ["Undergraduate", "Postgraduate"], curriculums: ["American"] },
+                { name: "Harvard Online Learning", url: "https://online-learning.harvard.edu", subjects: ["Law", "Medicine", "Business Studies"], grades: ["Undergraduate", "Postgraduate"], curriculums: ["American"] },
+                { name: "Duolingo", url: "https://www.duolingo.com", subjects: ["Linguistics"], grades: ["5", "9", "Undergraduate"], curriculums: ["American", "British", "French"] },
+                { name: "Wolfram Alpha", url: "https://www.wolframalpha.com", subjects: ["Math", "Physics", "Chemistry"], grades: ["9", "12", "Undergraduate"], curriculums: ["American", "IB", "IGCSE"] },
+                { name: "Codecademy", url: "https://www.codecademy.com", subjects: ["Computer Science"], grades: ["10", "Undergraduate"], curriculums: ["American"] },
+                { name: "Brilliant", url: "https://www.brilliant.org", subjects: ["Math", "Physics", "Computer Science"], grades: ["9", "12", "Undergraduate"], curriculums: ["American", "IB"] },
+                { name: "TED-Ed", url: "https://ed.ted.com", subjects: ["Philosophy", "Psychology", "Arts"], grades: ["8", "11", "Undergraduate"], curriculums: ["American", "British", "IB"] },
+                { name: "Academic Earth", url: "https://academicearth.org", subjects: ["Economics", "Political Science", "Sociology"], grades: ["Undergraduate", "Postgraduate"], curriculums: ["American"] },
+                { name: "Saylor Academy", url: "https://www.saylor.org", subjects: ["Business Studies", "Computer Science", "Economics"], grades: ["Undergraduate"], curriculums: ["American"] },
+                { name: "HippoCampus", url: "https://www.hippocampus.org", subjects: ["Math", "Physics", "Biology"], grades: ["9", "11"], curriculums: ["American"] },
+                { name: "Study.com", url: "https://www.study.com", subjects: ["History", "English", "Math"], grades: ["9", "12", "Undergraduate"], curriculums: ["American"] },
+                { name: "Chegg", url: "https://www.chegg.com", subjects: ["Math", "Chemistry", "Engineering"], grades: ["Undergraduate", "Postgraduate"], curriculums: ["American"] },
+                { name: "SparkNotes", url: "https://www.sparknotes.com", subjects: ["English", "History"], grades: ["10", "12"], curriculums: ["American", "British"] },
+                { name: "CliffsNotes", url: "https://www.cliffsnotes.com", subjects: ["English", "History"], grades: ["10", "12"], curriculums: ["American"] },
+                { name: "Bartleby", url: "https://www.bartleby.com", subjects: ["English", "Math", "History"], grades: ["Undergraduate"], curriculums: ["American"] },
+                { name: "Project Gutenberg", url: "https://www.gutenberg.org", subjects: ["English"], grades: ["10", "Undergraduate"], curriculums: ["American", "British"] },
+                { name: "Google Scholar", url: "https://scholar.google.com", subjects: ["Medicine", "Law", "Engineering"], grades: ["Undergraduate", "Postgraduate"], curriculums: ["American", "British", "IB"] },
+                { name: "JSTOR", url: "https://www.jstor.org", subjects: ["History", "Political Science", "Sociology"], grades: ["Undergraduate", "Postgraduate"], curriculums: ["American", "British"] },
+                { name: "ResearchGate", url: "https://www.researchgate.net", subjects: ["Medicine", "Engineering", "Physics"], grades: ["Postgraduate"], curriculums: ["American", "British"] },
+                { name: "Academia.edu", url: "https://www.academia.edu", subjects: ["Philosophy", "Sociology", "History"], grades: ["Postgraduate"], curriculums: ["American", "British"] },
+                { name: "PubMed", url: "https://pubmed.ncbi.nlm.nih.gov", subjects: ["Medicine", "Biology"], grades: ["Undergraduate", "Postgraduate"], curriculums: ["American"] },
+                { name: "ScienceDirect", url: "https://www.sciencedirect.com", subjects: ["Chemistry", "Physics", "Medicine"], grades: ["Undergraduate", "Postgraduate"], curriculums: ["American", "British"] },
+                { name: "SpringerLink", url: "https://link.springer.com", subjects: ["Engineering", "Medicine", "Physics"], grades: ["Undergraduate", "Postgraduate"], curriculums: ["American", "British"] },
+                { name: "Wiley Online Library", url: "https://onlinelibrary.wiley.com", subjects: ["Chemistry", "Medicine", "Business Studies"], grades: ["Undergraduate", "Postgraduate"], curriculums: ["American", "British"] },
+                { name: "Taylor & Francis Online", url: "https://www.tandfonline.com", subjects: ["Psychology", "Sociology", "Political Science"], grades: ["Undergraduate", "Postgraduate"], curriculums: ["American", "British"] },
+                { name: "National Science Digital Library", url: "https://nsdl.oercommons.org", subjects: ["Physics", "Chemistry", "Biology"], grades: ["9", "12", "Undergraduate"], curriculums: ["American"] },
+                { name: "OER Commons", url: "https://www.oercommons.org", subjects: ["Math", "English", "History"], grades: ["5", "10", "Undergraduate"], curriculums: ["American"] },
+                { name: "Merlot", url: "https://www.merlot.org", subjects: ["Computer Science", "Business Studies", "Arts"], grades: ["Undergraduate"], curriculums: ["American"] },
+                { name: "OpenStax", url: "https://openstax.org", subjects: ["Biology", "Physics", "Economics"], grades: ["11", "Undergraduate"], curriculums: ["American"] },
+                { name: "CK-12 Foundation", url: "https://www.ck12.org", subjects: ["Math", "Physics", "Chemistry"], grades: ["6", "9", "12"], curriculums: ["American", "CBSE"] },
+                { name: "LearnZillion", url: "https://learnzillion.com", subjects: ["Math", "English"], grades: ["3", "7", "10"], curriculums: ["American"] },
+                { name: "IXL Learning", url: "https://www.ixl.com", subjects: ["Math", "English"], grades: ["Kindergarten", "5", "9"], curriculums: ["American", "British"] },
+                { name: "Prodigy Math Game", url: "https://www.prodigygame.com", subjects: ["Math"], grades: ["1", "5", "8"], curriculums: ["American", "CBSE"] },
+                { name: "BrainPOP", url: "https://www.brainpop.com", subjects: ["Science", "Social Studies", "English"], grades: ["3", "6", "9"], curriculums: ["American"] },
+                { name: "National Geographic Education", url: "https://education.nationalgeographic.org", subjects: ["Geography", "Environmental Science", "Biology"], grades: ["6", "9", "12"], curriculums: ["American", "British"] },
+                { name: "Smithsonian's History Explorer", url: "https://historyexplorer.si.edu", subjects: ["History"], grades: ["5", "8", "11"], curriculums: ["American"] },
+                { name: "Code.org", url: "https://code.org", subjects: ["Computer Science"], grades: ["Kindergarten", "5", "10"], curriculums: ["American"] },
+                { name: "Scratch", url: "https://scratch.mit.edu", subjects: ["Computer Science"], grades: ["3", "7"], curriculums: ["American", "British"] },
+                { name: "Tynker", url: "https://www.tynker.com", subjects: ["Computer Science"], grades: ["2", "6", "9"], curriculums: ["American"] },
+                { name: "Lightbot", url: "https://lightbot.com", subjects: ["Computer Science"], grades: ["Kindergarten", "3", "6"], curriculums: ["American"] },
+                { name: "National Library of Virtual Manipulatives", url: "http://nlvm.usu.edu", subjects: ["Math"], grades: ["Kindergarten", "5", "9"], curriculums: ["American"] },
+                { name: "PhET Interactive Simulations", url: "https://phet.colorado.edu", subjects: ["Physics", "Chemistry", "Biology"], grades: ["8", "11", "Undergraduate"], curriculums: ["American", "IB"] },
+                { name: "GCFGlobal", url: "https://edu.gcfglobal.org", subjects: ["Computer Science", "Business Studies"], grades: ["9", "Undergraduate"], curriculums: ["American"] },
+                { name: "HowStuffWorks", url: "https://www.howstuffworks.com", subjects: ["Physics", "Engineering"], grades: ["9", "12"], curriculums: ["American"] },
+                { name: "Fact Monster", url: "https://www.factmonster.com", subjects: ["Geography", "History"], grades: ["3", "6", "8"], curriculums: ["American"] },
+                { name: "Cool Math 4 Kids", url: "https://www.coolmath4kids.com", subjects: ["Math"], grades: ["Kindergarten", "3", "6"], curriculums: ["American"] },
+                { name: "Math is Fun", url: "https://www.mathsisfun.com", subjects: ["Math"], grades: ["5", "9", "12"], curriculums: ["American", "British", "IGCSE"] },
+                { name: "Purplemath", url: "https://www.purplemath.com", subjects: ["Math"], grades: ["9", "11", "Undergraduate"], curriculums: ["American"] },
+                { name: "ChemCollective", url: "http://chemcollective.org", subjects: ["Chemistry"], grades: ["10", "12", "Undergraduate"], curriculums: ["American", "IB"] },
+                { name: "BioMan Biology", url: "https://www.biomanbio.com", subjects: ["Biology"], grades: ["9", "11"], curriculums: ["American"] },
+                { name: "Physics Classroom", url: "https://www.physicsclassroom.com", subjects: ["Physics"], grades: ["9", "11", "12"], curriculums: ["American"] },
+                { name: "Crash Course", url: "https://www.youtube.com/user/crashcourse", subjects: ["History", "Biology", "Chemistry"], grades: ["9", "12", "Undergraduate"], curriculums: ["American", "British", "IB"] },
+                { name: "MinutePhysics", url: "https://www.youtube.com/user/minutephysics", subjects: ["Physics"], grades: ["9", "12", "Undergraduate"], curriculums: ["American", "IB"] },
+                { name: "AsapSCIENCE", url: "https://www.youtube.com/user/AsapSCIENCE", subjects: ["Biology", "Chemistry"], grades: ["8", "11"], curriculums: ["American", "British"] },
+                { name: "Veritasium", url: "https://www.youtube.com/user/1veritasium", subjects: ["Physics", "Engineering"], grades: ["10", "Undergraduate"], curriculums: ["American", "IB"] },
+                { name: "Numberphile", url: "https://www.youtube.com/user/numberphile", subjects: ["Math"], grades: ["11", "Undergraduate"], curriculums: ["American", "British"] },
+                { name: "CGP Books", url: "https://www.cgpbooks.co.uk", subjects: ["Math", "English", "Physics"], grades: ["9", "11"], curriculums: ["British", "IGCSE"] },
+                { name: "Twinkl", url: "https://www.twinkl.co.uk", subjects: ["English", "Math", "Arts"], grades: ["Kindergarten", "3", "6"], curriculums: ["British"] },
+                { name: "TES", url: "https://www.tes.com", subjects: ["English", "Math", "History"], grades: ["5", "9", "12"], curriculums: ["British", "IGCSE"] },
+                { name: "Teachers Pay Teachers", url: "https://www.teacherspayteachers.com", subjects: ["Math", "English", "Arts"], grades: ["Kindergarten", "5", "9"], curriculums: ["American"] },
+                { name: "Education.com", url: "https://www.education.com", subjects: ["Math", "English"], grades: ["Kindergarten", "3", "6"], curriculums: ["American"] },
+                { name: "StudyBlue", url: "https://www.studyblue.com", subjects: ["Biology", "Psychology", "History"], grades: ["Undergraduate"], curriculums: ["American"] },
+                { name: "Course Hero", url: "https://www.coursehero.com", subjects: ["Math", "Engineering", "Business Studies"], grades: ["Undergraduate", "Postgraduate"], curriculums: ["American"] },
+                { name: "Slader", url: "https://www.slader.com", subjects: ["Math", "Physics", "Chemistry"], grades: ["9", "12"], curriculums: ["American"] },
+                { name: "Symbolab", url: "https://www.symbolab.com", subjects: ["Math"], grades: ["9", "12", "Undergraduate"], curriculums: ["American", "IB", "IGCSE"] },
+                { name: "Photomath", url: "https://www.photomath.com", subjects: ["Math"], grades: ["7", "10", "12"], curriculums: ["American", "CBSE", "British"] },
+                { name: "Mathway", url: "https://www.mathway.com", subjects: ["Math"], grades: ["9", "12", "Undergraduate"], curriculums: ["American", "IB"] },
+                { name: "Socratic by Google", url: "https://socratic.org", subjects: ["Math", "Physics", "Biology"], grades: ["9", "12"], curriculums: ["American", "CBSE"] },
+                { name: "Brainly", url: "https://brainly.com", subjects: ["Math", "English", "History"], grades: ["7", "10", "12"], curriculums: ["American", "CBSE", "ICSE"] },
+                { name: "Chegg Study", url: "https://www.chegg.com/study", subjects: ["Math", "Chemistry", "Engineering"], grades: ["Undergraduate", "Postgraduate"], curriculums: ["American"] },
+                { name: "Tutor.com", url: "https://www.tutor.com", subjects: ["Math", "English", "Chemistry"], grades: ["6", "9", "12"], curriculums: ["American"] },
+                { name: "Wyzant", url: "https://www.wyzant.com", subjects: ["Math", "Physics", "Computer Science"], grades: ["9", "Undergraduate"], curriculums: ["American"] },
+                { name: "Preply", url: "https://preply.com", subjects: ["Linguistics", "English"], grades: ["9", "Undergraduate"], curriculums: ["American", "British", "IB"] }
+            ];
+
+            // Create the websites array from educationalResources
+            const websites = [...educationalResources];
+
+            // Clone to simulate more resources
+            const cloneCount = 20;
+            for (let i = 0; i < cloneCount; i++) {
+                educationalResources.forEach(w => {
+                    websites.push({ ...w, name: `${w.name} (${i + 1})` });
+                });
+            }
+
+            const generateBtn = document.getElementById('generateBtn');
+            const websiteList = document.getElementById('websiteList');
+
+            function virtualRender (filteredSites) {
+                websiteList.innerHTML = '';
+                const fragment = document.createDocumentFragment();
+                filteredSites.forEach(site => {
+                    const div = document.createElement('div');
+                    div.classList.add('website-item');
+                    div.innerHTML = `<a href='${site.url}' target='_blank'>${site.name}</a>`;
+                    fragment.appendChild(div);
+                });
+                websiteList.appendChild(fragment);
+            }
+
+            generateBtn.addEventListener('click', () => {
+                const selectedCurriculum = Array.from(document.querySelectorAll('.curriculum:checked')).map(cb => cb.value);
+                const selectedGrade = Array.from(document.querySelectorAll('.grade:checked')).map(cb => cb.value);
+                const selectedSubject = Array.from(document.querySelectorAll('.subject:checked')).map(cb => cb.value);
+
+                const filteredWebsites = websites.filter(site =>
+                    (selectedCurriculum.length === 0 || site.curriculums.some(c => selectedCurriculum.includes(c))) &&
+                    (selectedGrade.length === 0 || site.grades.some(g => selectedGrade.includes(g))) &&
+                    (selectedSubject.length === 0 || site.subjects.some(s => selectedSubject.includes(s)))
+                );
+
+                virtualRender(filteredWebsites.slice(0, 500));
+                if (filteredWebsites.length > 500) {
+                    const info = document.createElement('div');
+                    info.style.padding = '10px';
+                    info.style.fontStyle = 'italic';
+                    info.textContent = `Showing 500 of ${filteredWebsites.length} results. Refine filters to see more.`;
+                    websiteList.appendChild(info);
+                }
+            });
+        </script>
+    </body>
+
+</html>
